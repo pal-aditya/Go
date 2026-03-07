@@ -1,0 +1,7 @@
+linters:
+    enable:
+        - govet
+linters-settings:
+    govet:
+        enable:
+            - shadow
