@@ -63,15 +63,16 @@
 // // }
 package main
 
-import "fmt"
+// type limp func(int, int) int
 
-type limp func(int, int) int
+// func add(x, y int) int { return x + y }
+// func mul(x, y int) int { return x * y }
 
-func add(x, y int) int { return x + y }
+// // svar addss limp
+// var sl []limp
 
-var addss limp
-
-func main() {
-	addss = add
-	fmt.Println(addss(2, 4))
-}
+// func main() {
+// 	sl = append(sl, mul)
+// 	sl = append(sl, add)
+// 	fmt.Println(sl[1](2, 3))
+// }

@@ -33,7 +33,88 @@ import "fmt"
 // 	fmt.Println(mp[1].age)
 // }
 
+// func add(x *int) int {
+// 	*x = *x + 3
+// 	return *x
+// }
+// type order struct {
+// 	id            int
+// 	paymentMethod string
+// 	status        string
+// }
+
+// func (o *order) setID(id int) {
+// 	o.id = id
+// }
+
+// func (o *order) setpaymentmethod(payment string) {
+// 	o.paymentMethod = payment
+// }
+
+// func (o *order) setstatus(sts string) {
+// 	o.status = sts
+// }
+// func newOrder(id int, paymentmethod string, status string) *order {
+// 	return &order{
+// 		id:            id,
+// 		paymentMethod: paymentmethod,
+// 		status:        status,
+// 	}
+// }
+
+type address struct {
+	country  string
+	state    string
+	district string
+}
+
+type person struct {
+	name    string
+	contact int
+	address
+}
+
+func Newinitval(cnt string, stte string, dstrct string, name string, cntct int) *person {
+	return &person{
+		address: address{
+			country:  cnt,
+			state:    stte,
+			district: dstrct,
+		},
+		name:    name,
+		contact: cntct,
+	}
+}
+
+func (m *person) updateMobile(x int) {
+	m.contact = x
+}
+
 func main() {
+	// var aditya person
+	aditya := Newinitval("India", "Haryana", "FBD", "Aditya", 7982813726)
+	fmt.Println(aditya.name)
+	aditya.updateMobile(9811645465)
+	fmt.Println(aditya.contact)
+
+	// var myOrder order
+	// // myOrder.id = 351
+	// // myOrder.paymentMethod = "cc"
+	// // myOrder.status = "Completed"
+
+	// myOrder.setID(354)
+	// myOrder.setstatus("Done")
+	// myOrder.setpaymentmethod("cc")
+	// // fmt.Println(myOrder.id)
+	// fmt.Println(myOrder.id)
+	// fmt.Println(myOrder.paymentMethod)
+	// fmt.Println(myOrder.status)
+
+	// j := newOrder(257, "dc", "complt")
+	// fmt.Println(j)
+	// 	x := 4
+	// 	fmt.Println(add(&x))
+	// 	fmt.Println(x)
 	// type animal struct {
 	// 	name   string
 	// 	typeof string
@@ -52,9 +133,9 @@ func main() {
 	// mp := map[int]animal{1: {name: "sdsd", typeof: "554"}, 2: {name: "dsas", typeof: "8888"}}
 	// var x int
 	// fmt.Println(mp[2].name)
-	x := 10
-	fmt.Println(x == 10)
-	true := 5
-	fmt.Println(true)
+	// x := 10
+	// fmt.Println(x == 10)
+	// true := 5
+	// fmt.Println(true)
 
 }
