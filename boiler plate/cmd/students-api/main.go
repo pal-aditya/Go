@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/pal-aditya/studentdemo/http/handlers/student"
 	"github.com/pal-aditya/studentdemo/pkg"
 	"golang.org/x/time/rate"
 )
@@ -35,14 +36,9 @@ func main() {
 	// Configuration handling
 	cfg := pkg.Mustload()
 	router := http.NewServeMux()
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.WriteHeader(http.StatusAccepted)
-		_, err := w.Write([]byte("Welcome to students"))
-		if err != nil {
-			slog.Error("Server can't handle the request", slog.String("error", err.Error()))
-		}
-		// w.Header()
-	})
+	router.HandleFunc("POST /api/students", student.Getrequest())
+	// w.Header()
+
 	server := http.Server{
 		Addr:    cfg.Addr,
 		Handler: rateLimitMiddleware(router),
@@ -53,6 +49,7 @@ func main() {
 		err := server.ListenAndServe()
 		if err != nil {
 			log.Fatal("Could Not start the server ", err.Error())
+			return
 		}
 	}()
 	<-done
